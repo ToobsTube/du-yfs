@@ -1,3 +1,5 @@
+require("CustomAtlas") -- Must run before universe/Universe is loaded
+
 local s = {
     constants     = require("YFSConstants"),
     log           = require("debug/Log").Instance(),

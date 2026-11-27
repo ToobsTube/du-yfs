@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. The version number refers to the version printed in Lua chat for the control unit/ECU, not the one displayed on the screen in offline mode.
 
+## Unreleased
+
+### Added
+* New Lua parameter `CustomAtlas` to load a custom atlas from `autoconf/custom/` instead of the game's built-in atlas.
+
 ## 1.7.1 - 2023-12-10
 
 ### Changed

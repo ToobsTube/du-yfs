@@ -32,6 +32,7 @@ Please read the entire manual before attempting to perform an installation, ther
     - [Creating a route](#creating-a-route)
     - [Route editor](#route-editor)
     - [Custom travel vector for additional elevators](#custom-travel-vector-for-additional-elevators)
+  - [Custom atlas](#custom-atlas)
   - [Space core placement](#space-core-placement)
   - [Key bindings](#key-bindings)
   - [Manual Controls (when player movement is locked)](#manual-controls-when-player-movement-is-locked)
@@ -298,6 +299,16 @@ To ensure that elevators end up at the same relative distances in space as they 
 5. Copy this from the chat (right click on the Lua chat tab to access menu) and paste it into your favorite text editor and extract the relevant parts after the `[I]`, you'll find it at the very end of the text. Ensure that you get all the decimals.
 
 See the [accuracy section](#custom-travel-vectors) for additional information.
+
+## Custom atlas
+
+By default YFS uses the game's built-in atlas. To use another one, for example on a server with custom planets:
+
+1. Put the atlas file in your `autoconf/custom/` folder, e.g. `Dual Universe/Game/data/lua/autoconf/custom/myAtlas.lua`. It must use the same format as the game's `atlas.lua`.
+2. Right-click the control unit, choose *Advanced* > *Edit Lua Parameters* and set `CustomAtlas` to the file name without `.lua`, e.g. `myAtlas`.
+3. Start the control unit. Lua chat shows `[YFS] Loaded custom atlas: autoconf/custom/myAtlas`.
+
+If the file can't be found or isn't a valid atlas, YFS prints a warning and falls back to the default atlas. Leave the parameter as `atlas` to use the default.
 
 ## Space core placement
 
