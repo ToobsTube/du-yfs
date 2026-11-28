@@ -14,6 +14,7 @@ Please read the entire manual before attempting to perform an installation, ther
     - [Required elements (for Do-It-Yourself kits)](#required-elements-for-do-it-yourself-kits)
       - [Optional parts](#optional-parts)
       - [Link order](#link-order)
+      - [Installing the scripts](#installing-the-scripts)
     - [Routes and Waypoints](#routes-and-waypoints)
       - [Route vs Floor mode](#route-vs-floor-mode)
       - [Waypoint alignment](#waypoint-alignment)
@@ -61,7 +62,7 @@ The goal of this project was initially to write a flight system capable of worki
 * A telemeter named "FloorDetector", pointing downwards
 * A data bank named "Routes"
 * Optional data bank named "Settings"
-* Screen (optional, but strongly recommended)
+* Screen (optional, but strongly recommended). Needs its own script, see [Installing the scripts](#installing-the-scripts)
 * Atmospheric engines are required in all direction, except in the upward direction as gravity does the job. Upward engines are used if present.
 * In space, you need engines in all directions.
 * Aim for 3g for upward lift when fully loaded.
@@ -80,6 +81,17 @@ These elements *must* be linked first, in the following order for things to work
 * Receiver
 * Space Radar
 * Atmospheric Radar
+
+After those, link the Core, Telemeter, Screen, Databank(s) and Emitter.
+
+#### Installing the scripts
+
+A release has two files you need:
+
+* `Unlimited.json` for the Remote Controller (and the Emergency Controller Unit, if you have one). Copy the _contents_ of the file, right-click the controller, open the *Advanced* menu and click *Paste Lua configuration from clipboard*.
+* `screen.lua` for the screen. The controller only sends data to the screen, so the screen stays blank until it has this script. Copy the _contents_ of the file, point at the screen and press `CTRL-L` to open its Lua editor, replace any existing code with it and click *Apply*. Then restart the controller.
+
+The screen shows an "offline" page until the controller is running, then switches to the route selection.
 
 
 ### Routes and Waypoints
