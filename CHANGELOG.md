@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file. The version
 
 ### Added
 * New Lua parameter `CustomAtlas` to load a custom atlas from `autoconf/custom/` instead of the game's built-in atlas.
+* New setting `brakeFactor` (0.1 - 1, default 1) to make braking start earlier by planning with only part of the available brake force.
 
 ## 1.7.1 - 2023-12-10
 

@@ -72,6 +72,7 @@ function FlightFSM.New(settings, routeController, geo)
     settings.Callback("autoPitch", Waypoint.SetAutoPitch)
     settings.Callback("autoBrakeAngle", brakes.SetAutoBrakeAngle)
     settings.Callback("autoBrakeDelay", brakes.SetAutoBrakeDelay)
+    settings.Callback("brakeFactor", brakes.SetBrakeFactor)
 
     local warmupTime                  = 1
     local lastReadMass                = TotalMass()

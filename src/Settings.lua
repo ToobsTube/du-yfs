@@ -96,6 +96,7 @@ function Settings.Create(db)
         defaultRadarMode = { default = 1 },
         allowForwardToggle = { default = false },
         autoBrakeAngle = { default = 45 },
+        brakeFactor = { default = 1 },
         parkMaxSpeed = { default = 50 },
         parkMargin = { default = 0.5 },
         parkVertDist = { default = 0 },

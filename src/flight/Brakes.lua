@@ -22,6 +22,7 @@ local spaceEfficiencyFactor = 0.9              -- Reduced from one to counter br
 ---@field Active fun():boolean
 ---@field SetAutoBrakeAngle fun(angle:number)
 ---@field SetAutoBrakeDelay fun(delay:number)
+---@field SetBrakeFactor fun(factor:number)
 ---@field CalcMaxAllowedSpeed fun(distance:number, endSpeed:number, availableBrakeDeceleration:number|nil):number
 
 
@@ -45,6 +46,7 @@ function Brake.Instance()
     local brakeData = { maxDeceleration = 0, currentDeceleration = 0, pid = 0, setAutoBrakeAngle = 0, autoBrakeAngle = 0 } ---@type BrakeData
     local autoBrakeAngle = 45
     local autoBrakeDelay = 1
+    local brakeFactor = 1 -- Share of the brake force used when planning when to start braking
     local _1kmph = calc.Kph2Mps(1)
 
     local s = {
@@ -210,7 +212,8 @@ function Brake.Instance()
         -- v0^2 = v^2 - 2a*d
         -- v0 = sqrt(v^2 - 2ad)
 
-        brakeAcc = brakeAcc or s.EffectiveBrakeDeceleration()
+        -- brakeFactor < 1 plans with less brake force than available, so braking starts earlier
+        brakeAcc = (brakeAcc or s.EffectiveBrakeDeceleration()) * brakeFactor
 
         local v0 = (endSpeed * endSpeed - 2 * brakeAcc * distance) ^ 0.5
         return v0
@@ -232,6 +235,12 @@ function Brake.Instance()
     ---@param delay number
     function s.SetAutoBrakeDelay(delay)
         autoBrakeDelay = delay
+    end
+
+    ---Sets the share of the brake force used when planning braking, 0.1 - 1
+    ---@param factor number
+    function s.SetBrakeFactor(factor)
+        brakeFactor = Clamp(tonumber(factor) or 1, 0.1, 1)
     end
 
     instance = setmetatable(s, Brake)
